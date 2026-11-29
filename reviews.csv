@@ -1,0 +1,31 @@
+id,review,expected
+1,The teachers explain every concept clearly and clear all doubts patiently.,Positive
+2,The lab computers are old and many systems are broken during practicals.,Negative
+3,The library is quiet and has enough books for our semester subjects.,Positive
+4,The canteen food is costly and often stale.,Negative
+5,The faculty is very supportive and always motivates students.,Positive
+6,The classes are boring and the teacher only reads from the slides.,Negative
+7,The placement training was really helpful and improved my interview skills.,Positive
+8,The campus is clean and the classrooms are comfortable.,Positive
+9,The syllabus is tough and the notes are confusing.,Negative
+10,The teachers are friendly and explain topics in a simple and clear way.,Positive
+11,The lab is crowded and the equipment is broken.,Negative
+12,The library timing is convenient and the staff is polite.,Positive
+13,The canteen is dirty and the food is not fresh.,Negative
+14,The subject is interesting and the practicals are useful.,Positive
+15,The teachers are rude and do not listen to students.,Negative
+16,I love the teaching here and I recommend this college to my friends.,Positive
+17,The placement support is poor and the companies rarely visit the campus.,Negative
+18,The library is open from 9 am to 5 pm on all working days.,Neutral
+19,The lab sessions are practical and the teachers are knowledgeable.,Positive
+20,The hostel food is terrible and the rooms are unclean.,Negative
+21,The teachers are punctual and take regular classes.,Positive
+22,The exam process is stressful and the results are always delayed.,Negative
+23,The college has three buildings and a playground near the main gate.,Neutral
+24,The faculty is extremely helpful and supportive during exams.,Positive
+25,The wifi is very slow and the internet never works in the lab.,Negative
+26,The canteen food is tasty and affordable for students.,Positive
+27,The classes are not good and the teaching is unclear.,Negative
+28,The teachers are kind and patient with slow learners.,Positive
+29,I am disappointed with the lab facilities and the old computers.,Negative
+30,The review form asks about teaching lab library and canteen.,Neutral

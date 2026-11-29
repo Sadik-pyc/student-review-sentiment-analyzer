@@ -1,0 +1,31 @@
+id,review,score,predicted,expected,correct,aspects
+1,The teachers explain every concept clearly and clear all doubts patiently.,1,Positive,Positive,Yes,Teaching
+2,The lab computers are old and many systems are broken during practicals.,-2,Negative,Negative,Yes,Lab
+3,The library is quiet and has enough books for our semester subjects.,1,Positive,Positive,Yes,Library
+4,The canteen food is costly and often stale.,-2,Negative,Negative,Yes,Canteen
+5,The faculty is very supportive and always motivates students.,2,Positive,Positive,Yes,Teaching
+6,The classes are boring and the teacher only reads from the slides.,-1,Negative,Negative,Yes,Teaching
+7,The placement training was really helpful and improved my interview skills.,2,Positive,Positive,Yes,Placement
+8,The campus is clean and the classrooms are comfortable.,2,Positive,Positive,Yes,Campus
+9,The syllabus is tough and the notes are confusing.,-2,Negative,Negative,Yes,Teaching
+10,The teachers are friendly and explain topics in a simple and clear way.,2,Positive,Positive,Yes,Teaching
+11,The lab is crowded and the equipment is broken.,-2,Negative,Negative,Yes,Lab
+12,The library timing is convenient and the staff is polite.,1,Positive,Positive,Yes,Library
+13,The canteen is dirty and the food is not fresh.,-2,Negative,Negative,Yes,Canteen
+14,The subject is interesting and the practicals are useful.,2,Positive,Positive,Yes,Teaching; Lab
+15,The teachers are rude and do not listen to students.,-1,Negative,Negative,Yes,Teaching
+16,I love the teaching here and I recommend this college to my friends.,2,Positive,Positive,Yes,Teaching
+17,The placement support is poor and the companies rarely visit the campus.,-1,Negative,Negative,Yes,Placement; Campus
+18,The library is open from 9 am to 5 pm on all working days.,0,Neutral,Neutral,Yes,Library
+19,The lab sessions are practical and the teachers are knowledgeable.,2,Positive,Positive,Yes,Teaching; Lab
+20,The hostel food is terrible and the rooms are unclean.,-2,Negative,Negative,Yes,Canteen; Campus
+21,The teachers are punctual and take regular classes.,2,Positive,Positive,Yes,Teaching
+22,The exam process is stressful and the results are always delayed.,-2,Negative,Negative,Yes,-
+23,The college has three buildings and a playground near the main gate.,0,Neutral,Neutral,Yes,-
+24,The faculty is extremely helpful and supportive during exams.,4,Positive,Positive,Yes,Teaching
+25,The wifi is very slow and the internet never works in the lab.,-2,Negative,Negative,Yes,Lab; Campus
+26,The canteen food is tasty and affordable for students.,2,Positive,Positive,Yes,Canteen
+27,The classes are not good and the teaching is unclear.,-2,Negative,Negative,Yes,Teaching
+28,The teachers are kind and patient with slow learners.,1,Positive,Positive,Yes,Teaching
+29,I am disappointed with the lab facilities and the old computers.,-2,Negative,Negative,Yes,Lab
+30,The review form asks about teaching lab library and canteen.,0,Neutral,Neutral,Yes,Teaching; Lab; Library; Canteen

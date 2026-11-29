@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Review Sentiment Analyzer</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 24px; }
+  p { line-height: 1.5; }
+  textarea { width: 100%; height: 90px; font-size: 16px; padding: 10px; box-sizing: border-box; }
+  button { font-size: 16px; padding: 10px 20px; margin-top: 10px; cursor: pointer; }
+  .result { border: 2px solid #333; padding: 15px; margin-top: 20px; }
+  .result .label { font-size: 22px; font-weight: bold; }
+  .positive { color: #1a7a1a; }
+  .negative { color: #b00000; }
+  .neutral { color: #555; }
+  table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; font-size: 14px; }
+  .bar { height: 18px; background: #4F81BD; }
+  a { color: #1a4d8f; }
+</style>
+</head>
+<body>
+<h1>Student Review Sentiment Analyzer</h1>
+<p>Write a student review below and click Analyse. The program checks the
+words against its word lists and gives a label: Positive, Negative or Neutral.</p>
+
+<form method="post" action="/">
+  <textarea name="review" placeholder="Example: The teachers are very helpful and the lab is excellent.">{% if result %}{{ result.review }}{% endif %}</textarea><br>
+  <button type="submit">Analyse</button>
+</form>
+
+{% if result %}
+<div class="result">
+  <div class="label {{ result.label|lower }}">Result: {{ result.label }}</div>
+  <p>Score: {{ result.score }}</p>
+  <p>Matched words: {{ result.matched_words|join(', ') or 'none' }}</p>
+  <p>Aspects: {{ result.aspects|join(', ') or 'none' }}</p>
+</div>
+{% endif %}
+
+<p><a href="/batch">Analyse all 30 test reviews</a></p>
+
+{% if summary %}
+<h2>Batch result: 30 reviews</h2>
+<p>Total: {{ summary.total }} &nbsp; Positive: {{ summary.positive }} &nbsp;
+Negative: {{ summary.negative }} &nbsp; Neutral: {{ summary.neutral }} &nbsp;
+Correct: {{ summary.correct }} / {{ summary.total }} ({{ summary.accuracy }}%)</p>
+<table>
+  <tr><th>Label</th><th>Count</th><th></th></tr>
+  <tr><td>Positive</td><td>{{ summary.positive }}</td><td><div class="bar" style="width: {{ summary.positive * 20 }}px"></div></td></tr>
+  <tr><td>Negative</td><td>{{ summary.negative }}</td><td><div class="bar" style="width: {{ summary.negative * 20 }}px"></div></td></tr>
+  <tr><td>Neutral</td><td>{{ summary.neutral }}</td><td><div class="bar" style="width: {{ summary.neutral * 20 }}px"></div></td></tr>
+</table>
+<table>
+  <tr><th>#</th><th>Review</th><th>Score</th><th>Label</th></tr>
+  {% for r in results %}
+  <tr><td>{{ r.id }}</td><td>{{ r.review }}</td><td>{{ r.score }}</td><td>{{ r.label }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<p><small>Mini Project — Artificial Intelligence, Team No. 5, CSE Section C, BBIT, 2026-2027. Rule-based NLP: word lists, intensifiers and negation rules. No training, no dataset.</small></p>
+</body>
+</html>
