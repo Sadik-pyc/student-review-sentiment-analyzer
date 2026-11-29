@@ -2,64 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Review Sentiment Analyzer</title>
 <style>
-  body { font-family: Georgia, serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #222; }
-  h1 { font-size: 24px; }
-  p { line-height: 1.5; }
-  textarea { width: 100%; height: 90px; font-size: 16px; padding: 10px; box-sizing: border-box; }
-  button { font-size: 16px; padding: 10px 20px; margin-top: 10px; cursor: pointer; }
-  .result { border: 2px solid #333; padding: 15px; margin-top: 20px; }
-  .result .label { font-size: 22px; font-weight: bold; }
-  .positive { color: #1a7a1a; }
-  .negative { color: #b00000; }
-  .neutral { color: #555; }
-  table { border-collapse: collapse; width: 100%; margin-top: 20px; }
-  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; font-size: 14px; }
-  .bar { height: 18px; background: #4F81BD; }
-  a { color: #1a4d8f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f8; color: #1f2937; line-height: 1.6; }
+  header { background: #1f3864; color: #fff; padding: 36px 20px 28px; text-align: center; }
+  header h1 { font-size: 28px; letter-spacing: 0.3px; }
+  header p { color: #c7d3e8; margin-top: 8px; font-size: 15px; }
+  main { max-width: 760px; margin: -18px auto 40px; padding: 0 16px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); padding: 24px; margin-top: 20px; }
+  .card h2 { font-size: 19px; color: #1f3864; margin-bottom: 10px; }
+  .card p { color: #4b5563; font-size: 15px; }
+  textarea { width: 100%; height: 96px; font-family: inherit; font-size: 16px; padding: 12px; border: 2px solid #d1d5db; border-radius: 8px; resize: vertical; margin-top: 14px; }
+  textarea:focus { outline: none; border-color: #2e75b6; }
+  button { background: #2e75b6; color: #fff; border: none; font-size: 16px; font-weight: 600; padding: 12px 28px; border-radius: 8px; margin-top: 14px; cursor: pointer; }
+  button:hover { background: #1f5c96; }
+  .link-btn { display: inline-block; background: #1f3864; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 22px; border-radius: 8px; margin-top: 6px; }
+  .link-btn:hover { background: #16294d; }
+  .result { border-radius: 12px; padding: 22px 24px; margin-top: 20px; border-left: 6px solid #9ca3af; background: #f9fafb; }
+  .result.positive { border-left-color: #16a34a; background: #f0fdf4; }
+  .result.negative { border-left-color: #dc2626; background: #fef2f2; }
+  .result.neutral { border-left-color: #6b7280; background: #f9fafb; }
+  .result .label { font-size: 26px; font-weight: 700; }
+  .result.positive .label { color: #15803d; }
+  .result.negative .label { color: #b91c1c; }
+  .result.neutral .label { color: #4b5563; }
+  .result .score { font-size: 15px; color: #4b5563; margin-top: 4px; }
+  .chips { margin-top: 12px; }
+  .chip { display: inline-block; background: #e0e7ff; color: #1e40af; border-radius: 20px; padding: 3px 12px; margin: 3px 4px 3px 0; font-size: 14px; }
+  .meta { margin-top: 10px; font-size: 15px; color: #374151; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .stat { flex: 1; min-width: 120px; background: #f2f4f8; border-radius: 10px; padding: 14px; text-align: center; }
+  .stat .num { font-size: 26px; font-weight: 700; color: #1f3864; }
+  .stat .cap { font-size: 13px; color: #6b7280; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 14px; }
+  .bar-row .name { width: 70px; }
+  .bar-track { flex: 1; background: #e5e7eb; border-radius: 6px; height: 16px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #2e75b6; border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 18px; font-size: 14px; }
+  th { background: #1f3864; color: #fff; text-align: left; padding: 9px 10px; }
+  td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  footer { text-align: center; color: #9ca3af; font-size: 13px; padding: 0 16px 32px; }
 </style>
 </head>
 <body>
-<h1>Student Review Sentiment Analyzer</h1>
-<p>Write a student review below and click Analyse. The program checks the
-words against its word lists and gives a label: Positive, Negative or Neutral.</p>
+<header>
+  <h1>Student Review Sentiment Analyzer</h1>
+  <p>Rule-based NLP &middot; Mini Project, Artificial Intelligence &middot; Team No. 5, CSE Section C, BBIT</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Analyse a review</h2>
+    <p>Write a student review below and click Analyse. The program checks the words against its word lists and gives a label: Positive, Negative or Neutral.</p>
+    <form method="post" action="/">
+      <textarea name="review" placeholder="Example: The teachers are very helpful and the lab is excellent.">{% if result %}{{ result.review }}{% endif %}</textarea><br>
+      <button type="submit">Analyse</button>
+    </form>
+  </div>
 
-<form method="post" action="/">
-  <textarea name="review" placeholder="Example: The teachers are very helpful and the lab is excellent.">{% if result %}{{ result.review }}{% endif %}</textarea><br>
-  <button type="submit">Analyse</button>
-</form>
+  {% if result %}
+  <div class="result {{ result.label|lower }}">
+    <div class="label">{{ result.label }}</div>
+    <div class="score">Score: {{ result.score }}</div>
+    <div class="chips">
+      {% for w in result.matched_words %}<span class="chip">{{ w }}</span>{% endfor %}
+      {% if not result.matched_words %}<span class="chip">no matched words</span>{% endif %}
+    </div>
+    <div class="meta">Aspects: {{ result.aspects|join(', ') or 'none' }}</div>
+  </div>
+  {% endif %}
 
-{% if result %}
-<div class="result">
-  <div class="label {{ result.label|lower }}">Result: {{ result.label }}</div>
-  <p>Score: {{ result.score }}</p>
-  <p>Matched words: {{ result.matched_words|join(', ') or 'none' }}</p>
-  <p>Aspects: {{ result.aspects|join(', ') or 'none' }}</p>
-</div>
-{% endif %}
+  <div class="card">
+    <h2>Batch test — all 30 reviews</h2>
+    <p>Run the full test set from <b>reviews.csv</b> and see the summary and every result.</p>
+    <a class="link-btn" href="/batch">Analyse all 30 reviews</a>
+  </div>
 
-<p><a href="/batch">Analyse all 30 test reviews</a></p>
-
-{% if summary %}
-<h2>Batch result: 30 reviews</h2>
-<p>Total: {{ summary.total }} &nbsp; Positive: {{ summary.positive }} &nbsp;
-Negative: {{ summary.negative }} &nbsp; Neutral: {{ summary.neutral }} &nbsp;
-Correct: {{ summary.correct }} / {{ summary.total }} ({{ summary.accuracy }}%)</p>
-<table>
-  <tr><th>Label</th><th>Count</th><th></th></tr>
-  <tr><td>Positive</td><td>{{ summary.positive }}</td><td><div class="bar" style="width: {{ summary.positive * 20 }}px"></div></td></tr>
-  <tr><td>Negative</td><td>{{ summary.negative }}</td><td><div class="bar" style="width: {{ summary.negative * 20 }}px"></div></td></tr>
-  <tr><td>Neutral</td><td>{{ summary.neutral }}</td><td><div class="bar" style="width: {{ summary.neutral * 20 }}px"></div></td></tr>
-</table>
-<table>
-  <tr><th>#</th><th>Review</th><th>Score</th><th>Label</th></tr>
-  {% for r in results %}
-  <tr><td>{{ r.id }}</td><td>{{ r.review }}</td><td>{{ r.score }}</td><td>{{ r.label }}</td></tr>
-  {% endfor %}
-</table>
-{% endif %}
-
-<p><small>Mini Project — Artificial Intelligence, Team No. 5, CSE Section C, BBIT, 2026-2027. Rule-based NLP: word lists, intensifiers and negation rules. No training, no dataset.</small></p>
+  {% if summary %}
+  <div class="card">
+    <h2>Batch result: 30 reviews</h2>
+    <div class="stats">
+      <div class="stat"><div class="num">{{ summary.total }}</div><div class="cap">Total</div></div>
+      <div class="stat"><div class="num">{{ summary.positive }}</div><div class="cap">Positive</div></div>
+      <div class="stat"><div class="num">{{ summary.negative }}</div><div class="cap">Negative</div></div>
+      <div class="stat"><div class="num">{{ summary.neutral }}</div><div class="cap">Neutral</div></div>
+      <div class="stat"><div class="num">{{ summary.accuracy }}%</div><div class="cap">Accuracy</div></div>
+    </div>
+    <div style="margin-top:16px">
+      <div class="bar-row"><span class="name">Positive</span><div class="bar-track"><div class="bar-fill" style="width: {{ (summary.positive / summary.total * 100)|round(1) }}%"></div></div><span>{{ summary.positive }}</span></div>
+      <div class="bar-row"><span class="name">Negative</span><div class="bar-track"><div class="bar-fill" style="width: {{ (summary.negative / summary.total * 100)|round(1) }}%"></div></div><span>{{ summary.negative }}</span></div>
+      <div class="bar-row"><span class="name">Neutral</span><div class="bar-track"><div class="bar-fill" style="width: {{ (summary.neutral / summary.total * 100)|round(1) }}%"></div></div><span>{{ summary.neutral }}</span></div>
+    </div>
+    <table>
+      <tr><th>#</th><th>Review</th><th>Score</th><th>Label</th></tr>
+      {% for r in results %}
+      <tr><td>{{ r.id }}</td><td>{{ r.review }}</td><td>{{ r.score }}</td><td>{{ r.label }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+</main>
+<footer>Mini Project &mdash; Artificial Intelligence, Team No. 5, CSE Section C, BBIT, 2026&ndash;2027. Rule-based NLP: word lists, intensifiers and negation rules. No training, no dataset.</footer>
 </body>
 </html>
